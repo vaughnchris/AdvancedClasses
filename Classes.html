@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZipCode UML Diagram</title>
+    <style>
+        :root {
+            --border-color: #1f2937;
+            --bg-color: #f9fafb;
+            --box-bg: #ffffff;
+            --header-bg: #f3f4f6;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --keyword: #2563eb;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .uml-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .uml-class {
+            width: 450px;
+            background: var(--box-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .uml-header {
+            background-color: var(--header-bg);
+            padding: 16px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--border-color);
+            letter-spacing: 0.025em;
+        }
+
+        .uml-section {
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .uml-section:last-child {
+            border-bottom: none;
+        }
+
+        .uml-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .uml-item {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+
+        .uml-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .keyword {
+            color: var(--keyword);
+            font-style: italic;
+        }
+
+        .symbol {
+            font-weight: bold;
+            display: inline-block;
+            width: 16px;
+        }
+
+        .uml-arrow {
+            margin: 4px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .uml-arrow svg {
+            display: block;
+        }
+
+        .uml-arrow-label {
+            position: absolute;
+            left: 55%;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .legend {
+            margin-top: 40px;
+            background: var(--box-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            width: 450px;
+            box-sizing: border-box;
+        }
+
+        .legend h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .legend ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .legend li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .uml-class, .legend {
+                width: 100%;
+                max-width: 350px; a
+            }
+        }
+    </style>
+</head>
+<body>
+sa
+<h1>ZipCode Class Hierarchy</h1>
+
+<div class="uml-container">
+    <!-- Base Class: ZipCode -->
+    <div class="uml-class">
+        <div class="uml-header">
+            ZipCode
+        </div>
+        <div class="uml-section">
+            <div class="uml-section-title">Attributes</div>
+            <div class="uml-item">
+                <span class="symbol">#</span> code : std::string
+            </div>
+        </div>
+        <div class="uml-section">
+            <div class="uml-section-title">Operations</div>
+            <div class="uml-item">
+                <span class="symbol">+</span> ZipCode(const std::string& c)
+            </div>
+            <div class="uml-item">
+                <span class="symbol">+</span> ZipCode(const ZipCode& other)
+            </div>
+            <div class="uml-item">
+                <span class="symbol">+</span> <span class="keyword">&laquo;virtual&raquo;</span> ~ZipCode()
+            </div>
+            <div class="uml-item">
+                <span class="symbol">+</span> <span class="keyword">&laquo;virtual&raquo;</span> getCode() const : std::string
+            </div>
+            <div class="uml-item">
+                <span class="symbol">+</span> <span class="keyword">&laquo;static&raquo;</span> isValid(const std::string& c) : bool
+            </div>
+        </div>
+    </div>
+
+    <!-- Inheritance Arrow -->
+    <div class="uml-arrow">
+        <svg width="40" height="70" viewBox="0 0 40 70">
+            <!-- Hollow triangle pointing up -->
+            <polygon points="20,0 0,25 40,25" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Line connecting down to the derived class -->
+            <line x1="20" y1="25" x2="20" y2="70" stroke="#1f2937" stroke-width="2"/>
+        </svg>
+        <span class="uml-arrow-label">Inherits</span>
+    </div>
+
+    <!-- Derived Class: CommercialZipCode -->
+    <div class="uml-class">
+        <div class="uml-header">
+            CommercialZipCode
+        </div>
+        <div class="uml-section">
+            <div class="uml-section-title">Attributes</div>
+            <div class="uml-item" style="color: var(--text-muted); font-style: italic;">
+                (Inherits 'code' from ZipCode)
+            </div>
+        </div>
+        <div class="uml-section">
+            <div class="uml-section-title">Operations</div>
+            <div class="uml-item">
+                <span class="symbol">+</span> CommercialZipCode(const std::string& c)
+            </div>
+            <div class="uml-item">
+                <span class="symbol">+</span> CommercialZipCode(const CommercialZipCode& other)
+            </div>
+            <div class="uml-item">
+                <span class="symbol">+</span> <span class="keyword">&laquo;static&raquo;</span> isValid(const std::string& c) : bool
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Legend for readability -->
+<div class="legend">
+    <h3>UML Legend</h3>
+    <ul>
+        <li><span class="symbol">#</span> <strong>Protected:</strong> Accessible within the class and derived classes.</li>
+        <li><span class="symbol">+</span> <strong>Public:</strong> Accessible from anywhere.</li>
+        <li><span class="keyword">&laquo;virtual&raquo;</span> Method can be overridden by a derived class.</li>
+        <li><span class="keyword">&laquo;static&raquo;</span> Method belongs to the class itself, not an instance.</li>
+        <li><strong>Hollow Arrow:</strong> Represents an "is-a" (inheritance) relationship, pointing to the base class.</li>
+    </ul>
+</div>
+
+</body>
+</html>
